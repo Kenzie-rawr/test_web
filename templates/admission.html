@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Pendaftaran | Sekolah Unggulan{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="admission" class="hero-section" style="background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.85)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'); background-size: cover; background-position: center;">
+    <div class="container hero-content">
+        <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">Formulir Pendaftaran</h1>
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Isi formulir di bawah ini untuk mendaftar di Sekolah Unggulan</p>
+    </div>
+</section>
+
+<!-- Admission Form Section -->
+<section class="py-5 section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8" data-aos="fade-right">
+                <div class="contact-form">
+                    <form action="{{ url_for('submit_registration') }}" method="POST" enctype="multipart/form-data">
+                        <h3 class="mb-4">Data Calon Siswa</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="student_name" class="form-label">Nama Lengkap Siswa <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="student_name" name="student_name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="birth_place" class="form-label">Tempat Lahir <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="birth_place" name="birth_place" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="birth_date" class="form-label">Tanggal Lahir <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="birth_date" name="birth_date" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="gender" class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="gender" name="gender" required>
+                                        <option value="" selected disabled>Pilih Jenis Kelamin</option>
+                                        <option value="L">Laki-laki</option>
+                                        <option value="P">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="religion" class="form-label">Agama <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="religion" name="religion" required>
+                                        <option value="" selected disabled>Pilih Agama</option>
+                                        <option value="Islam">Islam</option>
+                                        <option value="Kristen">Kristen</option>
+                                        <option value="Katolik">Katolik</option>
+                                        <option value="Hindu">Hindu</option>
+                                        <option value="Buddha">Buddha</option>
+                                        <option value="Konghucu">Konghucu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="grade" class="form-label">Kelas yang Dituju <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="grade" name="grade" required>
+                                        <option value="" selected disabled>Pilih Kelas</option>
+                                        <option value="7">Kelas 7 SMP</option>
+                                        <option value="8">Kelas 8 SMP</option>
+                                        <option value="9">Kelas 9 SMP</option>
+                                        <option value="10">Kelas 10 SMA</option>
+                                        <option value="11">Kelas 11 SMA</option>
+                                        <option value="12">Kelas 12 SMA</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Alamat Lengkap <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mb-4 mt-5">Data Orang Tua/Wali</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="father_name" class="form-label">Nama Ayah <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="father_name" name="father_name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="father_occupation" class="form-label">Pekerjaan Ayah <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="father_occupation" name="father_occupation" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="mother_name" class="form-label">Nama Ibu <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="mother_name" name="mother_name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="mother_occupation" class="form-label">Pekerjaan Ibu <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="mother_occupation" name="mother_occupation" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Nomor Telepon <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mb-4 mt-5">Data Pendidikan Sebelumnya</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="previous_school" class="form-label">Asal Sekolah <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="previous_school" name="previous_school" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="info_source" class="form-label">Mengetahui Informasi Dari <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="info_source" name="info_source" required>
+                                        <option value="" selected disabled>Pilih Sumber Informasi</option>
+                                        <option value="Website">Website</option>
+                                        <option value="Media Sosial">Media Sosial</option>
+                                        <option value="Teman/Keluarga">Teman/Keluarga</option>
+                                        <option value="Iklan">Iklan</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mb-4 mt-5">Dokumen yang Diperlukan</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="birth_certificate" class="form-label">Akta Kelahiran (PDF/JPG/PNG) <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="birth_certificate" name="birth_certificate" accept=".pdf,.jpg,.jpeg,.png" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="family_card" class="form-label">Kartu Keluarga (PDF/JPG/PNG) <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="family_card" name="family_card" accept=".pdf,.jpg,.jpeg,.png" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="report" class="form-label">Rapor Terakhir (PDF/JPG/PNG) <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="report" name="report" accept=".pdf,.jpg,.jpeg,.png" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="photo" class="form-label">Pas Foto 3x4 (JPG/PNG) <span class="text-danger">*</span></label>
+                                    <input type="file" class="form-control" id="photo" name="photo" accept=".jpg,.jpeg,.png" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agree_terms" required>
+                            <label class="form-check-label" for="agree_terms">
+                                Saya menyatakan bahwa data yang diisi adalah benar dan bersedia mematuhi semua peraturan yang berlaku di Sekolah Unggulan.
+                            </label>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary-custom">Kirim Pendaftaran</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-4" data-aos="fade-left">
+                <div class="contact-form">
+                    <h3 class="mb-4">Proses Pendaftaran</h3>
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="process-content">
+                            <h4>Langkah 1</h4>
+                            <p>Isi formulir pendaftaran online dan unggah dokumen yang diperlukan</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="process-content">
+                            <h4>Langkah 2</h4>
+                            <p>Tim kami akan memverifikasi data yang Anda kirimkan</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="process-content">
+                            <h4>Langkah 3</h4>
+                            <p>Ikuti tes seleksi yang meliputi tes akademik dan wawancara</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="process-content">
+                            <h4>Langkah 4</h4>
+                            <p>Tunggu pengumuman hasil seleksi melalui website atau email</p>
+                        </div>
+                    </div>
+                    <div class="process-item">
+                        <div class="process-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="process-content">
+                            <h4>Langkah 5</h4>
+                            <p>Lakukan daftar ulang dan pembayaran biaya pendidikan jika diterima</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <h4>Informasi Kontak</h4>
+                        <p><i class="fas fa-phone me-2"></i> (021) 1234-5678</p>
+                        <p><i class="fas fa-envelope me-2"></i> pmb@sekolahunggulan.sch.id</p>
+                        <p><i class="fas fa-clock me-2"></i> Senin - Jumat: 08.00 - 16.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

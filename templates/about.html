@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Tentang Kami | Sekolah Unggulan{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80'); background-size: cover; background-position: center;">
+    <div class="container hero-content">
+        <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">Tentang Sekolah Kami</h1>
+        <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Mengenal lebih dekat Sekolah Unggulan</p>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5 section-padding">
+    <div class="container">
+        <div class="section-title">
+            <h2 data-aos="fade-up">Visi & Misi</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Fondasi dasar Sekolah Unggulan</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="contact-form">
+                    <h3>Visi</h3>
+                    <p>Menjadi sekolah unggulan yang menghasilkan generasi cerdas, berkarakter, dan siap menghadapi tantangan global dengan berlandaskan iman dan takwa.</p>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="contact-form">
+                    <h3>Misi</h3>
+                    <ol>
+                        <li>Menyelenggarakan pendidikan berkualitas dengan kurikulum yang komprehensif</li>
+                        <li>Mengembangkan potensi siswa secara holistik (intelektual, spiritual, emosional, dan sosial)</li>
+                        <li>Membentuk karakter siswa yang berakhlak mulia dan bertanggung jawab</li>
+                        <li>Menyiapkan siswa untuk menjadi pemimpin masa depan yang berintegritas</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- History Section -->
+<section class="py-5 section-padding bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2 data-aos="fade-up">Sejarah Sekolah</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Perjalanan Sekolah Unggulan</p>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Sejarah Sekolah" class="img-fluid rounded shadow" style="border-radius: 20px;">
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="contact-form">
+                    <h3>Sejarah Singkat</h3>
+                    <p>Sekolah Unggulan didirikan pada tahun 2005 dengan visi untuk menciptakan lembaga pendidikan yang tidak hanya unggul secara akademik, tetapi juga membentuk karakter siswa yang kuat.</p>
+                    <p>Dimulai dengan hanya 50 siswa dan 10 guru, kami telah berkembang menjadi institusi pendidikan dengan lebih dari 1.500 siswa dan 100 guru yang berkualitas.</p>
+                    <p>Selama 18 tahun berdiri, sekolah kami telah meraih berbagai pencapaian dan penghargaan di tingkat nasional dan internasional.</p>
+                    <a href="{{ url_for('facilities') }}" class="btn btn-primary-custom">Lihat Fasilitas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievement Section -->
+<section class="py-5 section-padding">
+    <div class="container">
+        <div class="section-title">
+            <h2 data-aos="fade-up">Pencapaian Kami</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Penghargaan dan prestasi yang diraih</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-box text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>18+</h3>
+                    <p>Tahun Pengalaman</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-box text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>2000+</h3>
+                    <p>Alumni Sukses</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                <div class="feature-box text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>50+</h3>
+                    <p>Penghargaan</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                <div class="feature-box text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>30+</h3>
+                    <p>Mitra Kerjasama</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

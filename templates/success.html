@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Pendaftaran Berhasil | Sekolah Unggulan{% endblock %}
+
+{% block content %}
+<!-- Success Section -->
+<section class="py-5 section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="section-title">Pendaftaran Berhasil!</h2>
+            <p class="section-subtitle">Terima kasih telah melakukan pendaftaran di Sekolah Unggulan</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="contact-form">
+                    <div class="alert alert-success">
+                        <h4 class="alert-heading">Pendaftaran Anda Berhasil!</h4>
+                        <p>Data pendaftaran Anda telah kami terima dan akan segera diproses. Tim kami akan menghubungi Anda dalam waktu 2-3 hari kerja untuk informasi selanjutnya.</p>
+                        <hr>
+                        <p class="mb-0">Nomor Pendaftaran: <strong>{{ data.registration_id }}</strong></p>
+                    </div>
+                    
+                    <h3 class="mb-4">Detail Pendaftaran</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Nama Siswa:</strong> {{ data.student_name }}</p>
+                            <p><strong>Tanggal Pendaftaran:</strong> {{ data.submission_date }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Nomor Pendaftaran:</strong> {{ data.registration_id }}</p>
+                            <p><strong>Status:</strong> <span class="badge bg-warning text-dark">Pending</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h4>Langkah Selanjutnya</h4>
+                        <ol>
+                            <li>Simpan nomor pendaftaran Anda untuk referensi</li>
+                            <li>Tunggu konfirmasi dari tim kami melalui telepon atau email</li>
+                            <li>Siapkan dokumen asli untuk verifikasi</li>
+                            <li>Ikuti jadwal tes seleksi yang akan diinformasikan kemudian</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="text-center mt-5">
+                        <a href="{{ url_for('home') }}" class="btn btn-primary-custom me-2">Kembali ke Beranda</a>
+                        <a href="{{ url_for('contact') }}" class="btn btn-outline-primary">Hubungi Kami</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.success-icon {
+    font-size: 5rem;
+    color: #28a745;
+    margin-bottom: 30px;
+}
+
+.process-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.process-item {
+    display: flex;
+    margin-bottom: 20px;
+}
+</style>
+{% endblock %}
